@@ -1,0 +1,360 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>测速指南 - 延迟/抖动/丢包的读法与实测步骤 | 狗狗云</title>
+  <meta name="description" content="狗狗云测速指南：解释延迟、抖动、丢包三个指标的实际含义，给出 Windows 与 macOS 连续 ping 测抖动的完整步骤与判读标准。">
+  <meta name="keywords" content="加速器测速,延迟测试,抖动,丢包率,ping测试">
+  <meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1">
+  <meta name="author" content="狗狗云">
+  <meta name="theme-color" content="#eaf4ff">
+  <link rel="canonical" href="https://gougouyun.com.cn/speed.html">
+  <link rel="alternate" hreflang="zh-CN" href="https://gougouyun.com.cn/speed.html">
+  <link rel="alternate" hreflang="x-default" href="https://gougouyun.com.cn/speed.html">
+
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="狗狗云">
+  <meta property="og:locale" content="zh_CN">
+  <meta property="og:title" content="测速指南 - 延迟/抖动/丢包的读法与实测步骤 | 狗狗云">
+  <meta property="og:description" content="狗狗云测速指南：解释延迟、抖动、丢包三个指标的实际含义，给出 Windows 与 macOS 连续 ping 测抖动的完整步骤与判读标准。">
+  <meta property="og:url" content="https://gougouyun.com.cn/speed.html">
+  <meta property="og:image" content="https://gougouyun.com.cn/assets/img/og-cover.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="测速指南 - 延迟/抖动/丢包的读法与实测步骤 | 狗狗云">
+  <meta name="twitter:description" content="狗狗云测速指南：解释延迟、抖动、丢包三个指标的实际含义，给出 Windows 与 macOS 连续 ping 测抖动的完整步骤与判读标准。">
+  <meta name="twitter:image" content="https://gougouyun.com.cn/assets/img/og-cover.png">
+
+  <link rel="icon" href="/favicon.ico" sizes="any">
+  <link rel="icon" type="image/png" sizes="32x32" href="/assets/img/favicon-32.png">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <link rel="manifest" href="/site.webmanifest">
+  <link rel="preload" as="image" type="image/webp" imagesrcset="/assets/img/hero-640.webp 640w, /assets/img/hero-1024.webp 1024w" imagesizes="(max-width: 1000px) 92vw, 520px" fetchpriority="high">
+  <link rel="stylesheet" href="/assets/css/style.css">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "https://gougouyun.com.cn/#org",
+      "name": "狗狗云",
+      "alternateName": [
+        "GoGo Cloud",
+        "狗狗加速器",
+        "狗狗专线"
+      ],
+      "url": "https://gougouyun.com.cn/",
+      "logo": {
+        "@type": "ImageObject",
+        "url": "https://gougouyun.com.cn/assets/img/icon-512.png",
+        "width": 512,
+        "height": 512
+      },
+      "description": "狗狗云提供 IEPL/IPLC 专线游戏与网络加速，覆盖 70+ 国家地区，亚洲线路 8ms 起。",
+      "contactPoint": {
+        "@type": "ContactPoint",
+        "contactType": "customer support",
+        "email": "support@gougouyun.com.cn",
+        "availableLanguage": [
+          "zh-CN",
+          "en"
+        ]
+      }
+    },
+    {
+      "@type": "WebSite",
+      "@id": "https://gougouyun.com.cn/#website",
+      "url": "https://gougouyun.com.cn/",
+      "name": "狗狗云",
+      "inLanguage": "zh-CN",
+      "publisher": {
+        "@id": "https://gougouyun.com.cn/#org"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "首页",
+          "item": "https://gougouyun.com.cn/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "测速指南",
+          "item": "https://gougouyun.com.cn/speed.html"
+        }
+      ]
+    }
+  ]
+}
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main">跳到主要内容</a>
+
+  <a class="topstrip" href="https://189.24.66.76/register?aff=DjVQGjJK" target="_blank" rel="sponsored noopener noreferrer">
+    <span class="strip-badge">广告</span>
+    <strong>年付 5 折</strong>：狗狗专线 8ms 起，新用户送 3 天全速体验
+    <span class="strip-arrow">→</span>
+  </a>
+
+  <header class="site-header">
+    <div class="container nav">
+      <a class="brand" href="/index.html">
+        <span class="brand-logo" aria-hidden="true">
+          <svg viewBox="0 0 48 48" width="34" height="34" role="img" aria-label="狗狗云 Logo">
+            <defs>
+              <linearGradient id="gg-ring" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0%" stop-color="#f97316"/>
+                <stop offset="100%" stop-color="#fb7185"/>
+              </linearGradient>
+              <radialGradient id="gg-body" cx="50%" cy="42%" r="58%">
+                <stop offset="0%" stop-color="#fff7ed"/>
+                <stop offset="100%" stop-color="#fed7aa"/>
+              </radialGradient>
+            </defs>
+            <circle cx="24" cy="24" r="21" fill="#e0f2fe" stroke="url(#gg-ring)" stroke-width="2.4"/>
+            <ellipse cx="24" cy="26" rx="12.5" ry="10.5" fill="url(#gg-body)" stroke="#c2703d" stroke-width="1.6"/>
+            <ellipse cx="15.5" cy="15" rx="4.6" ry="6" transform="rotate(-24 15.5 15)" fill="#fdba74"/>
+            <ellipse cx="23" cy="12.5" rx="4.6" ry="6.4" fill="#fdba74"/>
+            <ellipse cx="31" cy="15" rx="4.6" ry="6" transform="rotate(24 31 15)" fill="#fdba74"/>
+            <ellipse cx="38" cy="20.5" rx="4" ry="5.2" transform="rotate(58 38 20.5)" fill="#fdba74"/>
+            <circle cx="19.5" cy="26" r="1.9" fill="#5b3a1e"/>
+            <circle cx="28.5" cy="26" r="1.9" fill="#5b3a1e"/>
+            <path d="M24 30.4 l-2.2-2.6 h4.4 z" fill="#f97316"/>
+            <path d="M21 34.2 q3 2.4 6 0" stroke="#5b3a1e" stroke-width="1.5" fill="none" stroke-linecap="round"/>
+          </svg>
+        </span>
+        <span>狗狗云<span class="brand-sub">GoGo · 狗狗专线</span></span>
+      </a>
+      <button class="nav-toggle" type="button" aria-label="展开导航菜单" aria-expanded="false" aria-controls="nav-links">☰</button>
+      <ul class="nav-links" id="nav-links">
+          <li><a href="/index.html">首页</a></li>
+          <li><a href="/features.html">功能特性</a></li>
+          <li><a href="/nodes.html">线路节点</a></li>
+          <li><a href="/pricing.html">套餐价格</a></li>
+          <li><a href="/download.html">下载客户端</a></li>
+          <li><a href="/guide.html">使用教程</a></li>
+          <li><a href="/faq.html">常见问题</a></li>
+      </ul>
+      <div class="nav-cta">
+        <a class="btn btn-primary btn-sm" href="https://189.24.66.76/register?aff=DjVQGjJK" target="_blank" rel="sponsored noopener noreferrer">免费试用</a>
+      </div>
+    </div>
+  </header>
+    <nav class="breadcrumb" aria-label="面包屑导航">
+      <div class="container"><ol><li><a href="/index.html">首页</a></li><li aria-current="page">测速指南</li></ol></div>
+    </nav>
+  <main id="main">
+    <div class="page-head">
+      <div class="container">
+        <span class="eyebrow">测速指南</span>
+        <h1>延迟、抖动、丢包：三个数字怎么读</h1>
+        <p class="lede">很多「加速没感觉」的判断其实是测法不对。下面给一套可以在两分钟内跑完的验证流程。</p>
+      </div>
+    </div>
+
+    <section class="section">
+      <div class="container">
+        <div class="grid grid-3">
+          <article class="feature">
+            <h3>延迟 (RTT)</h3>
+            <p>数据往返一次的时间。游戏里直接体现为操作与反馈的间隔。跨区域联机时，低于 60ms 基本无感，超过 120ms 会明显迟滞。</p>
+          </article>
+          <article class="feature">
+            <h3>抖动 (Jitter)</h3>
+            <p>连续多次延迟的波动幅度。它比平均值更重要——平均 40ms 但抖动 30ms 的线路，体感远差于稳定 60ms 的线路。</p>
+          </article>
+          <article class="feature">
+            <h3>丢包 (Loss)</h3>
+            <p>未到达的报文比例。哪怕只有 1%，在实时对战里也会表现为偶发的技能无效或瞬移。专线的主要价值就是把这一项压到接近 0。</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-alt">
+      <div class="container">
+        <div class="section-head">
+          <span class="eyebrow">操作步骤</span>
+          <h2>Windows / macOS 手动测抖动</h2>
+        </div>
+        <ol class="steps" style="max-width:860px;margin:0 auto;">
+          <li>
+            <h3>连接客户端到目标节点</h3>
+            <p>先在狗狗云客户端连上要测的节点，保持连接状态，然后打开系统终端。</p>
+          </li>
+          <li>
+            <h3>对目标地址连续 ping 30 次</h3>
+            <p>Windows：<code>ping -n 30 1.1.1.1</code>　macOS / Linux：<code>ping -c 30 1.1.1.1</code>。把 1.1.1.1 换成你实际使用的服务地址更准。</p>
+          </li>
+          <li>
+            <h3>读取汇总行</h3>
+            <p>Windows 显示「最短 / 最长 / 平均」，macOS 额外给出 <code>stddev</code>（即抖动）和丢包百分比。stddev 小于 3ms 属于优秀。</p>
+          </li>
+          <li>
+            <h3>换时间段复测</h3>
+            <p>晚 20:00-23:00 是公网出口最拥堵的时段。同一节点在白天 20ms、晚上 90ms，说明走的是公网而非专线——这正是狗狗云这类专线服务存在的理由。</p>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+      <aside class="ad-rail" aria-label="推广信息">
+        <a href="https://189.24.66.76/register?aff=DjVQGjJK" target="_blank" rel="sponsored noopener noreferrer">
+          <picture>
+            <source type="image/webp" srcset="/assets/img/ad-banner-sm.webp 1x, /assets/img/ad-banner-sm@2x.webp 2x">
+            <img src="/assets/img/ad-banner-sm.png" alt="狗狗云专线加速器推广" width="280" height="70" loading="lazy" decoding="async">
+          </picture>
+          <span class="rail-text">
+            <strong>狗狗云 · 晚高峰不卡</strong>
+            <span>IEPL / IPLC 自建线路，4K 流媒体与游戏联机一条线路全搞定</span>
+          </span>
+        </a>
+      </aside>
+    <section class="section" id="faq">
+      <div class="container">
+        <div class="section-head">
+          <span class="eyebrow">常见问题</span>
+          <h2>测速相关疑问</h2>
+        </div>
+        <div class="faq">
+        <details>
+          <summary>客户端测速显示 8ms，但 ping 出来 40ms，信哪个？</summary>
+          <div class="faq-body"><p>客户端测的是「你到机房入口」的握手耗时，ping 测的是「到目标服务器」的往返。两者测的不是同一段路径，都正常。</p></div>
+        </details>
+        <details>
+          <summary>为什么开了加速，测速网站反而变慢？</summary>
+          <div class="faq-body"><p>测速网站测的是带宽，而专线优先保障的是延迟与抖动。跨境长距离下带宽受限于物理链路，但稳定性远好于公网。</p></div>
+        </details>
+        <details>
+          <summary>丢包一直是 0%，还要换节点吗？</summary>
+          <div class="faq-body"><p>不必。丢包 0%、抖动小于 3ms 的节点就是合格节点，除非你发现实际游戏里仍卡顿，那多半是游戏服务器本身的问题。</p></div>
+        </details>
+        </div>
+      </div>
+    </section>
+    <section class="section">
+      <div class="container">
+        <div class="cta-box">
+          <h2>拿自己的数据说话</h2>
+          <p>注册后 3 天内可以把全部节点都测一遍，用数据挑出最适合你的那条。</p>
+          <div class="cta-actions">
+            <a class="btn btn-primary" href="https://189.24.66.76/register?aff=DjVQGjJK" target="_blank" rel="sponsored noopener noreferrer">免费试用 3 天</a>
+            <a class="btn btn-ghost" href="/pricing.html">查看套餐价格</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-col footer-brand">
+          <a class="brand" href="/index.html">
+            <span class="brand-logo" aria-hidden="true">
+              <svg viewBox="0 0 48 48" width="34" height="34" aria-hidden="true">
+                <circle cx="24" cy="24" r="21" fill="#e0f2fe" stroke="#f97316" stroke-width="2.4"/>
+                <ellipse cx="24" cy="26" rx="12.5" ry="10.5" fill="#fff7ed" stroke="#c2703d" stroke-width="1.6"/>
+                <ellipse cx="15.5" cy="15" rx="4.6" ry="6" transform="rotate(-24 15.5 15)" fill="#fdba74"/>
+                <ellipse cx="23" cy="12.5" rx="4.6" ry="6.4" fill="#fdba74"/>
+                <ellipse cx="31" cy="15" rx="4.6" ry="6" transform="rotate(24 31 15)" fill="#fdba74"/>
+                <circle cx="19.5" cy="26" r="1.9" fill="#5b3a1e"/>
+                <circle cx="28.5" cy="26" r="1.9" fill="#5b3a1e"/>
+              </svg>
+            </span>
+            <span>狗狗云<span class="brand-sub">GoGo · 狗狗专线</span></span>
+          </a>
+          <p>自建 IEPL / IPLC 专线的网络加速服务，覆盖 70+ 国家与地区，为游戏联机、跨境办公与流媒体提供低延迟线路。</p>
+        </div>
+        <nav class="footer-col" aria-label="产品">
+          <p class="footer-col-title">产品</p>
+          <ul>
+            <li><a href="/features.html">功能特性</a></li>
+            <li><a href="/nodes.html">线路节点</a></li>
+            <li><a href="/pricing.html">套餐价格</a></li>
+            <li><a href="/download.html">下载客户端</a></li>
+            <li><a href="/compare.html">同类对比</a></li>
+          </ul>
+        </nav>
+        <nav class="footer-col" aria-label="支持">
+          <p class="footer-col-title">支持</p>
+          <ul>
+            <li><a href="/guide.html">使用教程</a></li>
+            <li><a href="/faq.html">常见问题</a></li>
+            <li><a href="/troubleshooting.html">故障排查</a></li>
+            <li><a href="/install-windows.html">Windows 安装</a></li>
+            <li><a href="/router.html">路由器配置</a></li>
+          </ul>
+        </nav>
+        <nav class="footer-col" aria-label="关于">
+          <p class="footer-col-title">关于</p>
+          <ul>
+            <li><a href="/about.html">关于我们</a></li>
+            <li><a href="/contact.html">联系我们</a></li>
+            <li><a href="/blog/index.html">技术博客</a></li>
+            <li><a href="/privacy.html">隐私政策</a></li>
+            <li><a href="/terms.html">服务条款</a></li>
+            <li><a href="/refund.html">退款政策</a></li>
+          </ul>
+        </nav>
+      </div>
+      <div class="footer-bottom">
+        <p>© 2026 狗狗云 · gougouyun.com.cn　保留所有权利</p>
+        <p>本站广告位均标注来源，广告内容由第三方提供</p>
+      </div>
+    </div>
+  </footer>
+
+  <button class="to-top" type="button" aria-label="回到页面顶部">↑</button>
+    <aside class="corner-ad" id="corner-ad" hidden aria-label="推广位">
+      <button class="corner-close" type="button" aria-label="关闭推广位">×</button>
+      <a href="https://189.24.66.76/register?aff=DjVQGjJK" target="_blank" rel="sponsored noopener noreferrer">
+        <picture>
+          <source type="image/webp" srcset="/assets/img/ad-corner.webp">
+          <img src="/assets/img/ad-corner.png" alt="狗狗专线免费试用" width="320" height="320" loading="lazy" decoding="async">
+        </picture>
+        <p class="corner-title">狗狗专线免费试用</p>
+        <p class="corner-desc">3 天全速 · 无需绑卡</p>
+      </a>
+    </aside>
+    <aside class="sticky-ad" id="sticky-ad" hidden aria-label="推广位">
+      <a href="https://189.24.66.76/register?aff=DjVQGjJK" target="_blank" rel="sponsored noopener noreferrer">
+        <img src="/assets/img/ad-corner.png" alt="狗狗专线免费试用" width="44" height="44" loading="lazy" decoding="async">
+        <span class="sa-text">
+          <strong>狗狗云 · 3 天免费试用</strong>
+          <span>晚高峰不卡 · 无需绑卡</span>
+        </span>
+      </a>
+      <a class="sa-cta" href="https://189.24.66.76/register?aff=DjVQGjJK" target="_blank" rel="sponsored noopener noreferrer">立即领取</a>
+      <button class="sa-close" type="button" aria-label="关闭推广位">×</button>
+    </aside>
+    <div class="ad-mask" id="ad-popup" hidden aria-hidden="true">
+      <div class="popup-content" role="document" aria-label="推广信息">
+        <button class="popup-close" type="button" aria-label="关闭广告">×</button>
+        <span class="popup-ad-label">广告</span>
+        <div class="popup-stack">
+          <a class="popup-link" href="https://189.24.66.76/register?aff=DjVQGjJK" target="_blank" rel="sponsored noopener noreferrer">
+            <p class="popup-title" id="popup-title">Clash 机场推荐</p>
+            <picture>
+              <source type="image/webp" srcset="/assets/img/ad-popup.webp 760w, /assets/img/ad-popup@2x.webp 1520w" sizes="(max-width: 560px) 92vw, 368px">
+              <img class="popup-image" src="/assets/img/ad-popup.png" srcset="/assets/img/ad-popup.png 760w, /assets/img/ad-popup@2x.png 1520w" sizes="(max-width: 560px) 92vw, 368px" data-fallback="https://free.picui.cn/free/2026/06/05/6a229370bf0c1.png" referrerpolicy="no-referrer" alt="Clash 机场推荐广告" loading="lazy" decoding="async" width="760" height="420">
+            </picture>
+          </a>
+          <div class="popup-shop-wrap"><a class="popup-shop-btn" href="https://189.24.66.76/register?aff=DjVQGjJK" target="_blank" rel="sponsored noopener noreferrer" aria-label="打开加速器下载页面">加速器下载</a></div>
+        </div>
+      </div>
+    </div>
+  <noscript><style>.ad-mask{display:flex!important;opacity:1} .ad-mask[hidden]{display:flex}</style>
+    <style>#ad-popup .popup-content{transform:none}</style></noscript>
+
+  <script src="/assets/js/ad.js" defer></script>
+</body>
+</html>

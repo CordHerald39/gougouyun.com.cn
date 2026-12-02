@@ -1,0 +1,353 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>路由器配置教程 - OpenWrt / 软路由全局加速 | 狗狗云</title>
+  <meta name="description" content="狗狗云路由器配置教程：OpenWrt 21+ 插件安装、订阅导入、DNS 防泄漏、多播模式设置，以及客户端直连与路由器全局模式的性能对比。">
+  <meta name="keywords" content="路由器加速,OpenWrt加速器,软路由配置,Clash路由器,多播模式">
+  <meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1">
+  <meta name="author" content="狗狗云">
+  <meta name="theme-color" content="#eaf4ff">
+  <link rel="canonical" href="https://gougouyun.com.cn/router.html">
+  <link rel="alternate" hreflang="zh-CN" href="https://gougouyun.com.cn/router.html">
+  <link rel="alternate" hreflang="x-default" href="https://gougouyun.com.cn/router.html">
+
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="狗狗云">
+  <meta property="og:locale" content="zh_CN">
+  <meta property="og:title" content="路由器配置教程 - OpenWrt / 软路由全局加速 | 狗狗云">
+  <meta property="og:description" content="狗狗云路由器配置教程：OpenWrt 21+ 插件安装、订阅导入、DNS 防泄漏、多播模式设置，以及客户端直连与路由器全局模式的性能对比。">
+  <meta property="og:url" content="https://gougouyun.com.cn/router.html">
+  <meta property="og:image" content="https://gougouyun.com.cn/assets/img/og-cover.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="路由器配置教程 - OpenWrt / 软路由全局加速 | 狗狗云">
+  <meta name="twitter:description" content="狗狗云路由器配置教程：OpenWrt 21+ 插件安装、订阅导入、DNS 防泄漏、多播模式设置，以及客户端直连与路由器全局模式的性能对比。">
+  <meta name="twitter:image" content="https://gougouyun.com.cn/assets/img/og-cover.png">
+
+  <link rel="icon" href="/favicon.ico" sizes="any">
+  <link rel="icon" type="image/png" sizes="32x32" href="/assets/img/favicon-32.png">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <link rel="manifest" href="/site.webmanifest">
+  <link rel="preload" as="image" type="image/webp" imagesrcset="/assets/img/hero-640.webp 640w, /assets/img/hero-1024.webp 1024w" imagesizes="(max-width: 1000px) 92vw, 520px" fetchpriority="high">
+  <link rel="stylesheet" href="/assets/css/style.css">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "https://gougouyun.com.cn/#org",
+      "name": "狗狗云",
+      "alternateName": [
+        "GoGo Cloud",
+        "狗狗加速器",
+        "狗狗专线"
+      ],
+      "url": "https://gougouyun.com.cn/",
+      "logo": {
+        "@type": "ImageObject",
+        "url": "https://gougouyun.com.cn/assets/img/icon-512.png",
+        "width": 512,
+        "height": 512
+      },
+      "description": "狗狗云提供 IEPL/IPLC 专线游戏与网络加速，覆盖 70+ 国家地区，亚洲线路 8ms 起。",
+      "contactPoint": {
+        "@type": "ContactPoint",
+        "contactType": "customer support",
+        "email": "support@gougouyun.com.cn",
+        "availableLanguage": [
+          "zh-CN",
+          "en"
+        ]
+      }
+    },
+    {
+      "@type": "WebSite",
+      "@id": "https://gougouyun.com.cn/#website",
+      "url": "https://gougouyun.com.cn/",
+      "name": "狗狗云",
+      "inLanguage": "zh-CN",
+      "publisher": {
+        "@id": "https://gougouyun.com.cn/#org"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "首页",
+          "item": "https://gougouyun.com.cn/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "路由器配置",
+          "item": "https://gougouyun.com.cn/router.html"
+        }
+      ]
+    }
+  ]
+}
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main">跳到主要内容</a>
+
+  <a class="topstrip" href="https://189.24.66.76/register?aff=DjVQGjJK" target="_blank" rel="sponsored noopener noreferrer">
+    <span class="strip-badge">广告</span>
+    <strong>年付 5 折</strong>：狗狗专线 8ms 起，新用户送 3 天全速体验
+    <span class="strip-arrow">→</span>
+  </a>
+
+  <header class="site-header">
+    <div class="container nav">
+      <a class="brand" href="/index.html">
+        <span class="brand-logo" aria-hidden="true">
+          <svg viewBox="0 0 48 48" width="34" height="34" role="img" aria-label="狗狗云 Logo">
+            <defs>
+              <linearGradient id="gg-ring" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0%" stop-color="#f97316"/>
+                <stop offset="100%" stop-color="#fb7185"/>
+              </linearGradient>
+              <radialGradient id="gg-body" cx="50%" cy="42%" r="58%">
+                <stop offset="0%" stop-color="#fff7ed"/>
+                <stop offset="100%" stop-color="#fed7aa"/>
+              </radialGradient>
+            </defs>
+            <circle cx="24" cy="24" r="21" fill="#e0f2fe" stroke="url(#gg-ring)" stroke-width="2.4"/>
+            <ellipse cx="24" cy="26" rx="12.5" ry="10.5" fill="url(#gg-body)" stroke="#c2703d" stroke-width="1.6"/>
+            <ellipse cx="15.5" cy="15" rx="4.6" ry="6" transform="rotate(-24 15.5 15)" fill="#fdba74"/>
+            <ellipse cx="23" cy="12.5" rx="4.6" ry="6.4" fill="#fdba74"/>
+            <ellipse cx="31" cy="15" rx="4.6" ry="6" transform="rotate(24 31 15)" fill="#fdba74"/>
+            <ellipse cx="38" cy="20.5" rx="4" ry="5.2" transform="rotate(58 38 20.5)" fill="#fdba74"/>
+            <circle cx="19.5" cy="26" r="1.9" fill="#5b3a1e"/>
+            <circle cx="28.5" cy="26" r="1.9" fill="#5b3a1e"/>
+            <path d="M24 30.4 l-2.2-2.6 h4.4 z" fill="#f97316"/>
+            <path d="M21 34.2 q3 2.4 6 0" stroke="#5b3a1e" stroke-width="1.5" fill="none" stroke-linecap="round"/>
+          </svg>
+        </span>
+        <span>狗狗云<span class="brand-sub">GoGo · 狗狗专线</span></span>
+      </a>
+      <button class="nav-toggle" type="button" aria-label="展开导航菜单" aria-expanded="false" aria-controls="nav-links">☰</button>
+      <ul class="nav-links" id="nav-links">
+          <li><a href="/index.html">首页</a></li>
+          <li><a href="/features.html">功能特性</a></li>
+          <li><a href="/nodes.html">线路节点</a></li>
+          <li><a href="/pricing.html">套餐价格</a></li>
+          <li><a href="/download.html">下载客户端</a></li>
+          <li><a href="/guide.html">使用教程</a></li>
+          <li><a href="/faq.html">常见问题</a></li>
+      </ul>
+      <div class="nav-cta">
+        <a class="btn btn-primary btn-sm" href="https://189.24.66.76/register?aff=DjVQGjJK" target="_blank" rel="sponsored noopener noreferrer">免费试用</a>
+      </div>
+    </div>
+  </header>
+    <nav class="breadcrumb" aria-label="面包屑导航">
+      <div class="container"><ol><li><a href="/index.html">首页</a></li><li aria-current="page">路由器配置</li></ol></div>
+    </nav>
+  <main id="main">
+    <div class="page-head">
+      <div class="container">
+        <span class="eyebrow">路由器配置</span>
+        <h1>让整屋设备一起走专线</h1>
+        <p class="lede">游戏主机、电视盒子、智能音箱这类设备无法安装客户端，把加速放在路由器上是最省事的做法。以下覆盖 OpenWrt 与常见软路由。</p>
+      </div>
+    </div>
+
+    <section class="section">
+      <div class="container">
+        <div class="section-head">
+          <span class="eyebrow">OpenWrt</span>
+          <h2>OpenWrt 21+ 配置步骤</h2>
+        </div>
+        <ol class="steps" style="max-width:860px;margin:0 auto;">
+          <li>
+            <h3>准备环境</h3>
+            <p>确认路由器架构（aarch64_cortex-a53 / mipsel_24kc 等），在插件市场安装 <code>luci-app-passwall2</code> 或 <code>luci-app-openclash</code>，并把系统时间校准。</p>
+          </li>
+          <li>
+            <h3>导入订阅</h3>
+            <p>在用户中心复制订阅链接，粘贴到插件的「订阅」页，选择「Clash / Mihomo」类型，点击更新，等待节点列表刷新。</p>
+          </li>
+          <li>
+            <h3>选择模式</h3>
+            <p>推荐「CN 直连 + 其余走代理」的规则模式。若需要 DNS 防泄漏，把「DNS 劫持」打开，并让 dnsmasq 的上游指向插件自身的 127.0.0.1:7874。</p>
+          </li>
+          <li>
+            <h3>开启多播（高级版）</h3>
+            <p>多播模式下，内网每台设备按自己的设备额度独立建连，而不是共用一条隧道，避免电视下载时把游戏流量挤掉。需在插件中开启「多播 / Multi-user」并填写同一账号。</p>
+          </li>
+          <li>
+            <h3>验证</h3>
+            <p>内网设备访问 IP 查询站点，出口地址应显示为节点所在地；在路由器终端执行 <code>curl -I https://www.google.com --max-time 8</code> 看返回码是否为 200。</p>
+          </li>
+        </ol>
+        <div class="note" style="max-width:860px;margin:26px auto 0;">
+          <b>关于性能：</b>路由器 CPU 决定加密吞吐。常见的 ARM 四核软路由可跑到 200-400Mbps；老旧的 MT7621 设备在全局模式下多半只能到 60-80Mbps，建议用规则模式降低负载。
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-alt">
+      <div class="container">
+        <div class="section-head">
+          <span class="eyebrow">对比</span>
+          <h2>客户端直连 vs 路由器全局</h2>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>维度</th><th>设备客户端</th><th>路由器全局</th></tr></thead>
+            <tbody>
+              <tr><td>覆盖设备</td><td>仅安装客户端的设备</td><td>内网全部设备（含主机 / 电视）</td></tr>
+              <tr><td>性能上限</td><td>取决于本机 CPU</td><td>取决于路由器 CPU</td></tr>
+              <tr><td>耗电</td><td>每台设备各跑一份加密</td><td>只在路由器跑一份</td></tr>
+              <tr><td>灵活性</td><td>可按应用分流，随时切换</td><td>全局生效，切换需登后台</td></tr>
+              <tr><td>适合人群</td><td>笔记本 / 手机为主</td><td>有主机、电视盒子、全家共享</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+      <aside class="ad-slot" aria-label="推广信息">
+        <div class="ad-slot-head"><span class="ad-label">广告</span><span>赞助商内容</span></div>
+        <a href="https://189.24.66.76/register?aff=DjVQGjJK" target="_blank" rel="sponsored noopener noreferrer">
+          <picture>
+            <source type="image/webp" srcset="/assets/img/ad-square.webp">
+            <img src="/assets/img/ad-square.png" alt="狗狗云套餐推广" width="600" height="600" loading="lazy" decoding="async">
+          </picture>
+          <p class="ad-slot-title">路由器多播需要高级版</p>
+          <p>高级版不限设备数、不限流量，很适合放一台软路由常开。</p>
+          <span class="ad-cta">立即了解 →</span>
+        </a>
+      </aside>
+    <section class="section">
+      <div class="container">
+        <div class="cta-box">
+          <h2>先从一台设备试起</h2>
+          <p>3 天试用期内可以同时验证客户端与路由器两种方式，再决定买哪个套餐。</p>
+          <div class="cta-actions">
+            <a class="btn btn-primary" href="https://189.24.66.76/register?aff=DjVQGjJK" target="_blank" rel="sponsored noopener noreferrer">免费试用 3 天</a>
+            <a class="btn btn-ghost" href="/pricing.html">查看套餐价格</a>
+          </div>
+        </div>
+      </div>
+    </section>
+    <section class="section section-alt">
+      <div class="container">
+        <h2 class="rel-title">相关页面</h2>
+        <ul class="rel-links"><li><a href="/nodes.html">线路节点与带宽</a></li><li><a href="/pricing.html">套餐对比</a></li><li><a href="/troubleshooting.html">路由器模式下排查</a></li><li><a href="/guide.html">客户端使用教程</a></li></ul>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-col footer-brand">
+          <a class="brand" href="/index.html">
+            <span class="brand-logo" aria-hidden="true">
+              <svg viewBox="0 0 48 48" width="34" height="34" aria-hidden="true">
+                <circle cx="24" cy="24" r="21" fill="#e0f2fe" stroke="#f97316" stroke-width="2.4"/>
+                <ellipse cx="24" cy="26" rx="12.5" ry="10.5" fill="#fff7ed" stroke="#c2703d" stroke-width="1.6"/>
+                <ellipse cx="15.5" cy="15" rx="4.6" ry="6" transform="rotate(-24 15.5 15)" fill="#fdba74"/>
+                <ellipse cx="23" cy="12.5" rx="4.6" ry="6.4" fill="#fdba74"/>
+                <ellipse cx="31" cy="15" rx="4.6" ry="6" transform="rotate(24 31 15)" fill="#fdba74"/>
+                <circle cx="19.5" cy="26" r="1.9" fill="#5b3a1e"/>
+                <circle cx="28.5" cy="26" r="1.9" fill="#5b3a1e"/>
+              </svg>
+            </span>
+            <span>狗狗云<span class="brand-sub">GoGo · 狗狗专线</span></span>
+          </a>
+          <p>自建 IEPL / IPLC 专线的网络加速服务，覆盖 70+ 国家与地区，为游戏联机、跨境办公与流媒体提供低延迟线路。</p>
+        </div>
+        <nav class="footer-col" aria-label="产品">
+          <p class="footer-col-title">产品</p>
+          <ul>
+            <li><a href="/features.html">功能特性</a></li>
+            <li><a href="/nodes.html">线路节点</a></li>
+            <li><a href="/pricing.html">套餐价格</a></li>
+            <li><a href="/download.html">下载客户端</a></li>
+            <li><a href="/compare.html">同类对比</a></li>
+          </ul>
+        </nav>
+        <nav class="footer-col" aria-label="支持">
+          <p class="footer-col-title">支持</p>
+          <ul>
+            <li><a href="/guide.html">使用教程</a></li>
+            <li><a href="/faq.html">常见问题</a></li>
+            <li><a href="/troubleshooting.html">故障排查</a></li>
+            <li><a href="/install-windows.html">Windows 安装</a></li>
+            <li><a href="/router.html">路由器配置</a></li>
+          </ul>
+        </nav>
+        <nav class="footer-col" aria-label="关于">
+          <p class="footer-col-title">关于</p>
+          <ul>
+            <li><a href="/about.html">关于我们</a></li>
+            <li><a href="/contact.html">联系我们</a></li>
+            <li><a href="/blog/index.html">技术博客</a></li>
+            <li><a href="/privacy.html">隐私政策</a></li>
+            <li><a href="/terms.html">服务条款</a></li>
+            <li><a href="/refund.html">退款政策</a></li>
+          </ul>
+        </nav>
+      </div>
+      <div class="footer-bottom">
+        <p>© 2026 狗狗云 · gougouyun.com.cn　保留所有权利</p>
+        <p>本站广告位均标注来源，广告内容由第三方提供</p>
+      </div>
+    </div>
+  </footer>
+
+  <button class="to-top" type="button" aria-label="回到页面顶部">↑</button>
+    <aside class="corner-ad" id="corner-ad" hidden aria-label="推广位">
+      <button class="corner-close" type="button" aria-label="关闭推广位">×</button>
+      <a href="https://189.24.66.76/register?aff=DjVQGjJK" target="_blank" rel="sponsored noopener noreferrer">
+        <picture>
+          <source type="image/webp" srcset="/assets/img/ad-corner.webp">
+          <img src="/assets/img/ad-corner.png" alt="狗狗专线免费试用" width="320" height="320" loading="lazy" decoding="async">
+        </picture>
+        <p class="corner-title">狗狗专线免费试用</p>
+        <p class="corner-desc">3 天全速 · 无需绑卡</p>
+      </a>
+    </aside>
+    <aside class="sticky-ad" id="sticky-ad" hidden aria-label="推广位">
+      <a href="https://189.24.66.76/register?aff=DjVQGjJK" target="_blank" rel="sponsored noopener noreferrer">
+        <img src="/assets/img/ad-corner.png" alt="狗狗专线免费试用" width="44" height="44" loading="lazy" decoding="async">
+        <span class="sa-text">
+          <strong>狗狗云 · 3 天免费试用</strong>
+          <span>晚高峰不卡 · 无需绑卡</span>
+        </span>
+      </a>
+      <a class="sa-cta" href="https://189.24.66.76/register?aff=DjVQGjJK" target="_blank" rel="sponsored noopener noreferrer">立即领取</a>
+      <button class="sa-close" type="button" aria-label="关闭推广位">×</button>
+    </aside>
+    <div class="ad-mask" id="ad-popup" hidden aria-hidden="true">
+      <div class="popup-content" role="document" aria-label="推广信息">
+        <button class="popup-close" type="button" aria-label="关闭广告">×</button>
+        <span class="popup-ad-label">广告</span>
+        <div class="popup-stack">
+          <a class="popup-link" href="https://189.24.66.76/register?aff=DjVQGjJK" target="_blank" rel="sponsored noopener noreferrer">
+            <p class="popup-title" id="popup-title">Clash 机场推荐</p>
+            <picture>
+              <source type="image/webp" srcset="/assets/img/ad-popup.webp 760w, /assets/img/ad-popup@2x.webp 1520w" sizes="(max-width: 560px) 92vw, 368px">
+              <img class="popup-image" src="/assets/img/ad-popup.png" srcset="/assets/img/ad-popup.png 760w, /assets/img/ad-popup@2x.png 1520w" sizes="(max-width: 560px) 92vw, 368px" data-fallback="https://free.picui.cn/free/2026/06/05/6a229370bf0c1.png" referrerpolicy="no-referrer" alt="Clash 机场推荐广告" loading="lazy" decoding="async" width="760" height="420">
+            </picture>
+          </a>
+          <div class="popup-shop-wrap"><a class="popup-shop-btn" href="https://189.24.66.76/register?aff=DjVQGjJK" target="_blank" rel="sponsored noopener noreferrer" aria-label="打开加速器下载页面">加速器下载</a></div>
+        </div>
+      </div>
+    </div>
+  <noscript><style>.ad-mask{display:flex!important;opacity:1} .ad-mask[hidden]{display:flex}</style>
+    <style>#ad-popup .popup-content{transform:none}</style></noscript>
+
+  <script src="/assets/js/ad.js" defer></script>
+</body>
+</html>

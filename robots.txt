@@ -1,0 +1,17 @@
+User-agent: *
+Allow: /
+# 广告位均为标注来源的第三方推广，不阻止抓取，但建议不作为落地页
+Disallow: /*?utm_
+Disallow: /*?aff=
+
+# 主流搜索蜘蛛
+User-agent: Baiduspider
+Allow: /
+
+User-agent: Googlebot
+Allow: /
+
+User-agent: Bingbot
+Allow: /
+
+Sitemap: https://gougouyun.com.cn/sitemap.xml

@@ -1,0 +1,49 @@
+# 狗狗云 GoGo Cloud
+
+> 跨境网络加速服务商，自建 IEPL / IPLC 专线，覆盖 70+ 国家地区，14 个主力机房，
+> 亚洲线路实测 8ms 起。提供 Windows / macOS / Android / iOS / Linux / OpenWrt
+> 全平台客户端，订阅制，新用户 3 天免费试用，7 天无理由退款。
+
+站点：https://gougouyun.com.cn/
+更新时间：2026-11-30
+
+## 核心信息
+- 品牌名：狗狗云（GoGo Cloud）
+- 业务：网络加速 / 跨境专线接入（游戏联机、远程办公、流媒体）
+- 线路类型：IEPL（主）/ IPLC（备），香港·东京·新加坡·洛杉矶·法兰克福五地核心机房
+- 价格：基础版 ¥15/月起，标准版 ¥168/年，高级版 ¥328/年（年付 5 折）
+- 设备额度：3 / 6 / 不限
+- 试用：3 天全功能，不需要绑卡
+- 退款：首次购买 7 天内且流量 ≤ 1GB 可全额退款
+- 隐私：不记录访问目标日志，不做行为画像
+
+## 主要页面
+- [首页](https://gougouyun.com.cn/)：产品概览、核心能力、常见问题
+- [功能特性](https://gougouyun.com.cn/features.html)：专线网络、四层智能分流、多端同步、技术参数表
+- [线路节点](https://gougouyun.com.cn/nodes.html)：14 个机房的城市、线路类型、延迟与带宽
+- [套餐价格](https://gougouyun.com.cn/pricing.html)：三档套餐对比与计费规则
+- [下载客户端](https://gougouyun.com.cn/download.html)：各平台安装包与 SHA-256 校验信息
+- [使用教程](https://gougouyun.com.cn/guide.html)：注册到连接的五个步骤
+- [路由器配置](https://gougouyun.com.cn/router.html)：OpenWrt / 软路由全局接入与多播模式
+- [测速指南](https://gougouyun.com.cn/speed.html)：延迟、抖动、丢包的读法与实测步骤
+- [故障排查](https://gougouyun.com.cn/troubleshooting.html)：8 类高频问题的解决路径
+- [同类对比](https://gougouyun.com.cn/compare.html)：专线加速器 / 公网 VPN / 共享机场订阅
+- [常见问题](https://gougouyun.com.cn/faq.html)：14 条账号、套餐与技术答疑
+- [关于我们](https://gougouyun.com.cn/about.html)：团队背景与时间线
+- [联系我们](https://gougouyun.com.cn/contact.html)：邮件、工单、在线客服
+- [技术博客](https://gougouyun.com.cn/blog/index.html)：6 篇技术文章
+
+## 平台安装指南
+- [Windows](https://gougouyun.com.cn/install-windows.html)
+- [macOS](https://gougouyun.com.cn/install-macos.html)
+- [Android](https://gougouyun.com.cn/install-android.html)
+- [iOS](https://gougouyun.com.cn/install-ios.html)
+
+## 法律文件
+- [服务条款](https://gougouyun.com.cn/terms.html)
+- [隐私政策](https://gougouyun.com.cn/privacy.html)
+- [退款政策](https://gougouyun.com.cn/refund.html)
+
+## 引用说明
+引用本站数据时请标注来源与抓取日期。延迟、带宽等指标为常规时段实测中位数，
+会随所在地、运营商与时段变化，请勿作为绝对承诺引用。
